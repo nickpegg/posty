@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Posts</h1>
+  {% for post in posts %}
+    <article>
+      <h2><a href="{{ post.url() | e }}">{{ post.title | e }}</a></h2>
+      <time datetime="{{ post.date }}">{{ post.date }}</time>
+      {{ post.blurb | markdown }}
+    </article>
+  {% endfor %}
+  <nav aria-label="Pagination">
+    {% if prev_page_url %}<a href="{{ prev_page_url | e }}">Newer posts</a>{% endif %}
+    {% if next_page_url %}<a href="{{ next_page_url | e }}">Older posts</a>{% endif %}
+  </nav>
+{% endblock %}

@@ -16,7 +16,9 @@ def init() -> None:
     """
     Initialize a Posty site
     """
-    site = Site()
+    # A new directory has no config.yml until the skeleton has been copied.
+    config_path = os.path.join(os.path.dirname(__file__), "skel", "config.yml")
+    site = Site(config_path=config_path)
     site.init()
 
     click.echo("Posty initialized!")

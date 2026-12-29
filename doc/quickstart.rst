@@ -88,9 +88,11 @@ are some examples:
 Templates
 ---------
 
-The ``templates/`` directory is where you put all of your HTML templates. These
-will be rendered by `Jinja`_. See :doc:`templating` for more information about
-what these templates should look like.
+Run ``posty build`` to try the included `Jinja`_ templates. Start with
+``templates/base.html`` to change the layout and navigation for the whole site.
+``page.html`` and ``post.html`` render individual pages and posts.
+``posts.html`` renders the home page and tag archives, including pagination.
+See :doc:`templating` for the variables available in each template.
 
 
 Static files

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}{{ site.config.title | e }}</title>
+  <style>
+    body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 1.1rem/1.6 system-ui, sans-serif; }
+    nav a { margin-right: 1rem; }
+    article { margin-bottom: 2.5rem; }
+    img { max-width: 100%; }
+    pre { overflow: auto; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ site.config.base_url | e }}">{{ site.config.title | e }}</a>
+    {% for link in site.pages %}
+      <a href="{{ link.url() | e }}">{{ link.title | e }}</a>
+    {% endfor %}
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
